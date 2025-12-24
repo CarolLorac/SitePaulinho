@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paulinho My Love</title>
+
+  <style>
+    /* Reset simples */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: #222;
+      background: #f7f7f7;
+    }
+
+    /* Container geral */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Título */
+    .titulo {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 24px 0 40px;
+    }
+
+    /* Seções com imagem e texto lado a lado */
+    .section {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    /* Imagens padrão das seções */
+    .section img {
+      width: 30%;
+      max-width: 380px;
+      height: auto;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    /* Texto */
+    .section .texto {
+      width: 52%;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    /* Alternância de ordem (imagem esquerda / direita) */
+    .section.right .imagem { order: 1; }  /* imagem à esquerda, texto à direita */
+    .section.right .texto  { order: 2; }
+
+    .section.left  .imagem { order: 2; }  /* imagem à direita, texto à esquerda */
+    .section.left  .texto  { order: 1; }
+
+    /* Seção em coluna (centralizada) ===== */
+    .section.column {
+      flex-direction: column;          /* empilha verticalmente */
+      align-items: center;             /* centraliza horizontalmente */
+      text-align: center;              /* centraliza textos */
+      gap: 16px;                       /* espaçamento entre elementos */
+    }
+
+    /* Larguras específicas para imagens na seção em coluna */
+    .section.column img {
+      width: clamp(240px, 60%, 520px); /* largura fluida, mas centralizada */
+      max-width: 520px;
+    }
+
+    /* Títulos dentro da seção em coluna */
+    .section.column h2 {
+      margin: 6px 0;                   
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    /* Responsivo: empilha no mobile para seções lado a lado */
+    @media (max-width: 768px) {
+      .section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .section img,
+      .section .texto {
+        width: 100%;
+      }
+      .section.right .imagem,
+      .section.right .texto,
+      .section.left  .imagem,
+      .section.left  .texto {
+        order: initial; /* empilha naturalmente */
+      }
+      /* Em telas menores, mantém a seção em coluna coerente */
+      .section.column img {
+        width: 100%;
+        max-width: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <h1 class="titulo">Paulo Roberto Cardeal de Paiva</h1>
+
+    <section class="section right">
+      <img class="imagem" src="paulinho_dentista.png" alt="Futuro Doutor">
+      <div class="texto">
+        <h3>Futuro Doutor</h3>
+      </div>
+    </section>
+
+    <section class="section left">
+      <img class="imagem" src="paulinho_militar.png" alt="Militar">
+      <div class="texto">
+        <h3>Militar</h3>
+      </div>
+    </section>
+
+    <section class="section right">
+      <img class="imagem" src="paulinho_futevolei.png" alt="Jogador de Futevôlei">
+      <div class="texto">
+        <h3>Jogador de Futevôlei</h3>
+      </div>
+    </section>
+
+    <section class="section left">
+      <img class="imagem" src="paulinho_correndo.png" alt="Corredor">
+      <div class="texto">
+        <h3>Corredor</h3>
+      </div>
+    </section>
+
+    <section class="section right">
+      <img class="imagem" src="paulinho_aventureiro.jpg" alt="Aventureiro">
+      <div class="texto">
+        <h3>Aventureiro</h3>
+      </div>
+    </section>
+
+    <section class="section left">
+      <img class="imagem" src="paulinho_estudando.jpg" alt="Esforçado">
+      <div class="texto">
+        <h3>Esforçado</h3>
+      </div>
+    </section>
+
+    <section class="section right">
+      <img class="imagem" src="paulinho_maquina.png" alt="Uma máquina">
+      <div class="texto">
+        <h3>Uma máquina</h3>
+      </div>
+    </section>
+
+    <section class="section column">
+      <p>Masssss</p>
+      <h2>A maior qualidade é ter uma namorada linda perfeita deusa maravilhosa</h2>
+      <img class="imagem" src="carol_coroa.png" height:20% alt="Carol com coroa">
+      <h2>Feliz 1 ano gatinho, te amo muitooo </h2>
+      <img class="imagem" src="fotos_casal.jpg" alt="Fotos do casal">
+      <p><em> Com amor, Carol - 31/12/2025 </em></p>
+    </section>
+
+  </div>
+</body>
+</html>
